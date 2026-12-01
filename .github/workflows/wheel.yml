@@ -24,7 +24,7 @@ jobs:
         run: pip wheel . --no-deps -w dist
       - name: Check its contents
         run: python -c "import glob, zipfile; n = zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist(); assert 'raceline/libraceline.dylib' in n and 'raceline/kernels/ops.metal' in n, n; print(glob.glob('dist/*.whl'))"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheel
           path: dist/*.whl
